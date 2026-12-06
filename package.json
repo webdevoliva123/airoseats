@@ -9,21 +9,31 @@
   "scripts": {
     "dev": "cross-env NODE_ENV=development nodemon --watch src --ext ts,json --exec ts-node src/index.ts",
     "build": "tsc",
-    "start": "cross-env NODE_ENV=production node dist/index.js"
+    "start": "cross-env NODE_ENV=production node dist/index.js",
+    "db:generate": "drizzle-kit generate --config=src/configs/drizzle/drizzle.config.ts",
+    "db:migrate": "drizzle-kit migrate --config=src/configs/drizzle/drizzle.config.ts",
+    "db:pull": "drizzle-kit pull --config=src/configs/drizzle/drizzle.config.ts",
+    "db:push": "drizzle-kit push --config=src/configs/drizzle/drizzle.config.ts",
+    "db:studio": "drizzle-kit studio --config=src/configs/drizzle/drizzle.config.ts"
   },
   "dependencies": {
     "cors": "^2.8.6",
     "cross-env": "^10.1.0",
     "dotenv": "^18.0.10",
+    "drizzle-orm": "^1.0.0-rc.6",
     "express": "^5.3.0",
     "http-status-codes": "^2.3.0",
     "nodemon": "^3.1.14",
+    "pg": "^8.23.1",
     "winston": "^3.19.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^1.0.0-rc.6",
     "ts-node": "^10.9.2",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }
 }

@@ -1,6 +1,7 @@
 
 module.exports = {
-    server_config: require("./env/env.config"),
-    logger : require("./logs/logs.config")
+    ServerConfig: require("./env/env.config"),
+    Logger : require("./logs/logs.config"),
+    DBConnection :  require("./db/db.config")
   };
   
