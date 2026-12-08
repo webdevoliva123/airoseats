@@ -1,0 +1,41 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "9439e472-f0ba-4dad-9695-811698a70eae",
+  "prevIds": [
+    "8f6a25f8-979c-45d7-b41a-1b165c1eadbd"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "airplane"
+      ],
+      "writes": [
+        "s|tbl|public.airplane",
+        "n|tbl|public.airplane",
+        "n|rel|public.airplane",
+        "n|type|public.airplane",
+        "s|tbl|public.airplanes",
+        "n|tbl|public.airplanes",
+        "n|rel|public.airplanes",
+        "n|type|public.airplanes"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "tables\u0000[\"public\",\"airplane\"]",
+      "set": {
+        "name": "airplanes"
+      }
+    }
+  ]
+}

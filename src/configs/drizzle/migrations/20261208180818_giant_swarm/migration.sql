@@ -1,0 +1,1 @@
+ALTER TABLE "airplane" RENAME TO "airplanes";

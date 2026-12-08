@@ -1,0 +1,41 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d64cd4bb-b4a2-4571-a515-baa687bb6ab2",
+  "prevIds": [
+    "9439e472-f0ba-4dad-9695-811698a70eae"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "city"
+      ],
+      "writes": [
+        "s|tbl|public.city",
+        "n|tbl|public.city",
+        "n|rel|public.city",
+        "n|type|public.city",
+        "s|tbl|public.cities",
+        "n|tbl|public.cities",
+        "n|rel|public.cities",
+        "n|type|public.cities"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "tables\u0000[\"public\",\"city\"]",
+      "set": {
+        "name": "cities"
+      }
+    }
+  ]
+}

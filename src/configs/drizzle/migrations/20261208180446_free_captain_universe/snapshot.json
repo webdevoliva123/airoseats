@@ -1,0 +1,81 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "84a0d1f0-e39f-4a3f-8aff-f4b8bd708867",
+  "prevIds": [
+    "67283466-dba4-4b5b-8045-610e38abc99e"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "airplane"
+      ],
+      "writes": [
+        "s|uq|public.airplane.airplane_created_at_key",
+        "n|uq|public.airplane.airplane_created_at_key",
+        "e|uq|public.airplane.airplane_created_at_key",
+        "n|con|public.airplane.airplane_created_at_key",
+        "n|rel|public.airplane_created_at_key"
+      ],
+      "reads": [
+        "n|tbl|public.airplane",
+        "n|sch|public",
+        "n|col|public.airplane.created_at"
+      ]
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "airplane"
+      ],
+      "writes": [
+        "s|uq|public.airplane.airplane_last_modified_key",
+        "n|uq|public.airplane.airplane_last_modified_key",
+        "e|uq|public.airplane.airplane_last_modified_key",
+        "n|con|public.airplane.airplane_last_modified_key",
+        "n|rel|public.airplane_last_modified_key"
+      ],
+      "reads": [
+        "n|tbl|public.airplane",
+        "n|sch|public",
+        "n|col|public.airplane.last_modified"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "airplane",
+        "name": "airplane_created_at_key",
+        "nameExplicit": false,
+        "columns": [
+          "created_at"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "airplane",
+        "name": "airplane_last_modified_key",
+        "nameExplicit": false,
+        "columns": [
+          "last_modified"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}

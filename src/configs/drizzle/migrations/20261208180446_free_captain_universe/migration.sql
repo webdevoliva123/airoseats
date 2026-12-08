@@ -1,0 +1,2 @@
+ALTER TABLE "airplane" ADD CONSTRAINT "airplane_created_at_key" UNIQUE("created_at");--> statement-breakpoint
+ALTER TABLE "airplane" ADD CONSTRAINT "airplane_last_modified_key" UNIQUE("last_modified");

@@ -14,7 +14,7 @@ export const airplaneIdSequence = pgSequence("airplane_id_seq", {
 });
 
 const airplaneTable = pgTable(
-    "airplane",
+    "airplanes",
     {
         id: varchar("id", { length: 30 })
             .primaryKey()
@@ -28,11 +28,11 @@ const airplaneTable = pgTable(
 
         created_at: timestamp("created_at", {
             withTimezone: true,
-        }).defaultNow().notNull(),
+        }).defaultNow().notNull().unique(),
 
         last_modified: timestamp("last_modified", {
             withTimezone: true,
-        }).defaultNow().notNull(),
+        }).defaultNow().notNull().unique(),
     },
     (table) => [
         check(

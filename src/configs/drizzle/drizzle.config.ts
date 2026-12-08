@@ -6,7 +6,7 @@ import path from "path";
 export default defineConfig({
   schema: path.resolve(
     process.cwd(),
-    "src/database/repositories/airplane/airplane.model.ts"
+    "src/database/repositories/**/*.model.ts"
   ),
 
   out: path.resolve(
