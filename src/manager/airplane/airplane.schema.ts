@@ -7,8 +7,8 @@ export const createAirplaneSchema = z.object({
             error: "Expected String Value, Example: XYZ-232-JKL."
         })
         .trim()
-        .min(2, "Model number must contain at least 2 characters")
-        .max(255, "Model number cannot exceed 255 characters"),
+        .min(2, "Air_Id must contain at least 2 characters")
+        .max(255, "Air_Id cannot exceed 255 characters"),
 
     capacity: z
         .number({
@@ -29,8 +29,8 @@ export const updateAirplaneSchema = z.object({
                 error: "Expected String Value, Example: AIR_ID_O1."
             })
             .trim()
-            .min(2, "Model number must contain at least 2 characters")
-            .max(255, "Model number cannot exceed 255 characters")
+            .min(2, "Air_Id must contain at least 2 characters")
+            .max(255, "Air_Id cannot exceed 255 characters")
     }),
 
     body: z.object({
@@ -53,11 +53,24 @@ export const deleteAirplaneSchema = z.object({
             error: "Expected String Value, Example: AIR_ID_O1"
         })
         .trim()
-        .min(2, "Model number must contain at least 2 characters")
-        .max(255, "Model number cannot exceed 255 characters")
+        .min(2, "Air_Id must contain at least 2 characters")
+        .max(255, "Air_Id cannot exceed 255 characters")
     })
 })
 
 export type DeleteAirplaneSchemaType = z.infer<
 typeof deleteAirplaneSchema
+>
+
+export const detailsAirplaneSchema = z.object({
+    params : z.object({
+        air_id : z.string()
+        .trim()
+        .min(2, "Air_Id must contain at least 2 characters")
+        .max(255, "Air_Id cannot exceed 255 characters")
+    })
+})
+
+export type detailsAirplaneSchemaType = z.infer<
+typeof detailsAirplaneSchema
 >

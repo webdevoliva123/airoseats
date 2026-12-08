@@ -6,6 +6,12 @@ export interface listAriplaneType extends Request {
     }
 }
 
+export interface detailsAirplaneType extends Request{
+    params  :{
+        air_id : string;
+    }
+}
+
 export interface createAriplaneType extends Request { 
     body : {
         model_number : string;
