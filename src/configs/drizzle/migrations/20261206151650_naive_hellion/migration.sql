@@ -1,0 +1,2 @@
+ALTER TABLE "airplane" ADD COLUMN "created_at" timestamp with time zone DEFAULT now() NOT NULL;--> statement-breakpoint
+ALTER TABLE "airplane" ADD COLUMN "last_modified" timestamp with time zone DEFAULT now() NOT NULL;
