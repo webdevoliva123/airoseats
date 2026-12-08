@@ -1,0 +1,2 @@
+ALTER TABLE "airplane" ADD CONSTRAINT "airplane_model_number_length_check" CHECK (char_length("model_number") >= 2);--> statement-breakpoint
+ALTER TABLE "airplane" ADD CONSTRAINT "airplane_capacity_check" CHECK ("capacity" > 0 AND "capacity" <= 500);

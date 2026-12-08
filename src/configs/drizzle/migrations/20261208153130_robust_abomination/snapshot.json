@@ -1,0 +1,71 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "af4a6b73-0c31-412a-bc53-e6e1c645969d",
+  "prevIds": [
+    "48aed3c1-6ebb-444e-8352-c470a1af8266"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "airplane"
+      ],
+      "writes": [
+        "s|ck|public.airplane.airplane_model_number_length_check",
+        "n|ck|public.airplane.airplane_model_number_length_check",
+        "e|ck|public.airplane.airplane_model_number_length_check",
+        "n|con|public.airplane.airplane_model_number_length_check"
+      ],
+      "reads": [
+        "n|tbl|public.airplane",
+        "n|sch|public",
+        "n|col|public.airplane.model_number"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "airplane"
+      ],
+      "writes": [
+        "s|ck|public.airplane.airplane_capacity_check",
+        "n|ck|public.airplane.airplane_capacity_check",
+        "e|ck|public.airplane.airplane_capacity_check",
+        "n|con|public.airplane.airplane_capacity_check"
+      ],
+      "reads": [
+        "n|tbl|public.airplane",
+        "n|sch|public",
+        "n|col|public.airplane.capacity"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "airplane",
+        "name": "airplane_model_number_length_check",
+        "value": "char_length(\"model_number\") >= 2",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "airplane",
+        "name": "airplane_capacity_check",
+        "value": "\"capacity\" > 0 AND \"capacity\" <= 500",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

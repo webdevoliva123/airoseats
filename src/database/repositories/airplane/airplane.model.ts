@@ -1,5 +1,7 @@
 
+import { sql } from "drizzle-orm";
 import {
+    check,
     integer,
     pgTable,
     timestamp,
@@ -23,6 +25,16 @@ import {
     last_modified: timestamp("last_modified", {
         withTimezone: true,
     }).defaultNow().notNull(),
-});
+},
+(table) => [
+    check(
+        "airplane_model_number_length_check",
+        sql`char_length(${table.model_number}) >= 2`
+    ),
+    check(
+        "airplane_capacity_check",
+        sql`${table.capacity} > 0 AND ${table.capacity} <= 500`
+    )
+]);
 
 export default airplaneTable
