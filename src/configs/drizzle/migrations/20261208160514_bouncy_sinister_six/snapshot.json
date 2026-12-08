@@ -1,0 +1,155 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "67283466-dba4-4b5b-8045-610e38abc99e",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_sequence",
+      "statementTarget": [
+        "sequence",
+        "public",
+        "airplane_id_seq"
+      ],
+      "writes": [
+        "s|seq|public.airplane_id_seq",
+        "n|seq|public.airplane_id_seq",
+        "e|seq|public.airplane_id_seq",
+        "n|rel|public.airplane_id_seq"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "airplane"
+      ],
+      "writes": [
+        "s|tbl|public.airplane",
+        "n|tbl|public.airplane",
+        "e|tbl|public.airplane",
+        "n|rel|public.airplane",
+        "n|type|public.airplane",
+        "n|rel|public.airplane_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "airplane",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "airplane",
+      "name": "id",
+      "type": "varchar(30)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'AIRP_ID_' || LPAD(nextval('airplane_id_seq')::text, 3, '0')",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "airplane",
+      "name": "model_number",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "airplane",
+      "name": "capacity",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "airplane",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "airplane",
+      "name": "last_modified",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "airplane",
+      "name": "airplane_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "airplane",
+      "name": "airplane_model_number_length_check",
+      "value": "char_length(\"model_number\") >= 2",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "airplane",
+      "name": "airplane_capacity_check",
+      "value": "\"capacity\" > 0 AND \"capacity\" <= 500",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "name": "airplane_id_seq",
+      "incrementBy": "1",
+      "minValue": "1",
+      "maxValue": "9223372036854775807",
+      "startWith": "1",
+      "cacheSize": 1,
+      "cycle": false,
+      "entityType": "sequences"
+    }
+  ]
+}

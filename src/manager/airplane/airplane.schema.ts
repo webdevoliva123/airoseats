@@ -24,9 +24,9 @@ export type CreateAirplaneSchemaType = z.infer<
 
 export const updateAirplaneSchema = z.object({
     params: z.object({
-        model_number: z
+        air_id: z
             .string({
-                error: "Expected String Value, Example: XYZ-232-JKL."
+                error: "Expected String Value, Example: AIR_ID_O1."
             })
             .trim()
             .min(2, "Model number must contain at least 2 characters")
@@ -49,8 +49,8 @@ export type UpdateAirplaneSchemaType = z.infer<
 
 export const deleteAirplaneSchema = z.object({
     params  : z.object({
-        model_number : z.string({
-            error: "Expected String Value, Example: XYZ-232-JKL."
+        air_id : z.string({
+            error: "Expected String Value, Example: AIR_ID_O1"
         })
         .trim()
         .min(2, "Model number must contain at least 2 characters")

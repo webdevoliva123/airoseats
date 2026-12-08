@@ -1,40 +1,49 @@
-
 import { sql } from "drizzle-orm";
 import {
     check,
     integer,
+    pgSequence,
     pgTable,
     timestamp,
-    uuid,
     varchar,
 } from "drizzle-orm/pg-core";
 
- const airplaneTable = pgTable("airplane", {
-    id: uuid("id").primaryKey().defaultRandom(),
+export const airplaneIdSequence = pgSequence("airplane_id_seq", {
+    startWith: 1,
+    increment: 1,
+});
 
-    model_number: varchar("model_number", {
-        length: 255,
-    }).notNull(),
+const airplaneTable = pgTable(
+    "airplane",
+    {
+        id: varchar("id", { length: 30 })
+            .primaryKey()
+            .default(
+                sql`'AIRP_ID_' || LPAD(nextval('airplane_id_seq')::text, 3, '0')`
+            ),
 
-    capacity: integer("capacity").notNull(),
+        model_number: varchar("model_number", { length: 255 }).notNull(),
 
-    created_at: timestamp("created_at", {
-        withTimezone: true,
-    }).defaultNow().notNull(),
+        capacity: integer("capacity").notNull(),
 
-    last_modified: timestamp("last_modified", {
-        withTimezone: true,
-    }).defaultNow().notNull(),
-},
-(table) => [
-    check(
-        "airplane_model_number_length_check",
-        sql`char_length(${table.model_number}) >= 2`
-    ),
-    check(
-        "airplane_capacity_check",
-        sql`${table.capacity} > 0 AND ${table.capacity} <= 500`
-    )
-]);
+        created_at: timestamp("created_at", {
+            withTimezone: true,
+        }).defaultNow().notNull(),
 
-export default airplaneTable
+        last_modified: timestamp("last_modified", {
+            withTimezone: true,
+        }).defaultNow().notNull(),
+    },
+    (table) => [
+        check(
+            "airplane_model_number_length_check",
+            sql`char_length(${table.model_number}) >= 2`
+        ),
+        check(
+            "airplane_capacity_check",
+            sql`${table.capacity} > 0 AND ${table.capacity} <= 500`
+        ),
+    ]
+);
+
+export default airplaneTable;

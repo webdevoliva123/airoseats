@@ -13,9 +13,11 @@ export const listAirplane = async (req: listAriplaneType, res: Response) => {
         const list_count = Number(req.query?.count ?? -1)
 
         const response = list_count < 0 ? await DBConnection.db.select({
+            air_id : airplaneTable.id,
             model_number: airplaneTable.model_number,
             capacity: airplaneTable.capacity
         }).from(airplaneTable) : await DBConnection.db.select({
+            air_id : airplaneTable.id,
             model_number: airplaneTable.model_number,
             capacity: airplaneTable.capacity
         }).from(airplaneTable).limit(list_count)
@@ -73,31 +75,31 @@ export const createAirplane = async (req: createAriplaneType, res: Response) => 
 
 export const updateAirplane = async (req: updateAirplaneType, res: Response) => {
     try {
-        const model_number = req.params.model_number
+        const air_id = req.params.air_id
         const capacity = req.body.capacity
 
         const [airplane_detail] = await DBConnection.db.select().from(airplaneTable).where(eq(
-            airplaneTable.model_number,
-            model_number
+            airplaneTable.id,
+            air_id
         )).limit(1)
 
         if (!airplane_detail) {
             return res.status(httpStatus.NOT_FOUND).json({
                 success: false,
                 data: {},
-                message: `Airplane ${model_number} details not found.`,
+                message: `Airplane ${air_id} details not found.`,
             })
         }
 
         const response = await DBConnection.db.update(airplaneTable).set({ capacity }).where(eq(
-            airplaneTable.model_number,
-            model_number
+            airplaneTable.id,
+            air_id
         )).returning()
 
         return res.status(httpStatus.OK).json({
             success: true,
             data: response,
-            message: `Airplane ${model_number} details update Successfully!.`
+            message: `Airplane ${air_id} details update Successfully!.`
         })
 
     } catch (error) {
@@ -114,30 +116,30 @@ export const updateAirplane = async (req: updateAirplaneType, res: Response) => 
 
 export const deleteAirplane = async (req : deleteAirplaneType, res : Response ) => {
     try {
-        const model_number = req.params.model_number
+        const air_id = req.params.air_id
 
         const [airplane_detail] = await DBConnection.db.select().from(airplaneTable).where(eq(
-            airplaneTable.model_number,
-            model_number
+            airplaneTable.id,
+            air_id
         )).limit(1)
 
         if (!airplane_detail) {
             return res.status(httpStatus.NOT_FOUND).json({
                 success: false,
                 data: {},
-                message: `Airplane ${model_number} details not found.`,
+                message: `Airplane ${air_id} details not found.`,
             })
         }
 
         const response = await DBConnection.db.delete(airplaneTable).where(eq(
-            airplaneTable.model_number,
-            model_number
+            airplaneTable.id,
+            air_id
         )).returning()
 
         return res.status(httpStatus.OK).json({
             success: true,
             data: response,
-            message: `Airplane ${model_number} details deleted Successfully!.`
+            message: `Airplane ${air_id} details deleted Successfully!.`
         })
 
 
