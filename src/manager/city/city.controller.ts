@@ -88,7 +88,7 @@ export const createCities = async (req: createCitiesType, res: Response) => {
 
 
         if (existing_details) {
-            return res.status(httpStatus.NOT_ACCEPTABLE).json({
+            return res.status(httpStatus.CONFLICT).json({
                 success: false,
                 data: {},
                 message: `Cities ${parseSafeCode} Code or ${parseSafeName} Name alreay exists.`,
