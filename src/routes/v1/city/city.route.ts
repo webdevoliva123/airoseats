@@ -5,7 +5,7 @@ const {validateRequest} = require("../../../middlewares/index")
 
 
 // /api/v1/city/list?count=-1 GET
-router.get('/list', city.controller.listingCities);
+router.get('/', city.controller.listingCities);
 
 // /api/v1/city/:cty_id GET
 router.get('/:cty_id',validateRequest(city.schema.detailsCitiesSchema),city.controller.detailsCities);

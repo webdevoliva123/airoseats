@@ -1,11 +1,12 @@
 const ariplaneSeeder = require("./airplane/airplane.seeder")
-
+const citySeeder = require("./city/city.seeder")
 
 const runSeeder = async () => {
     console.log("Starting Seeding....")
 
     const seeders : {name : string, run : () => void}[] = [
-        {name : "airplane", run : ariplaneSeeder}
+        {name : "airplane", run : ariplaneSeeder},
+        {name : "city", run :  citySeeder}
     ]
 
     const results = await Promise.allSettled(

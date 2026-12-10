@@ -8,7 +8,7 @@ const airplaneSeeders = async () => {
 
     // Clear existing airplane records
     await DBConnection.db.execute(
-        sql`TRUNCATE TABLE airplane RESTART IDENTITY CASCADE`
+        sql`TRUNCATE TABLE airplanes RESTART IDENTITY CASCADE`
     );
 
     // Reset custom sequence

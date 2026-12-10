@@ -11,8 +11,6 @@ export const listingCities = async (req: listCitiesType, res: Response) => {
     try {
         const count = Number(req.query?.count ?? -1);
 
-        console.log(count)
-
         const response = count < 0 ? await DBConnection.db.select({
             cty_id: cityTabel.id,
             name: cityTabel.name,

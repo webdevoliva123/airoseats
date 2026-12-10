@@ -4,12 +4,11 @@ const router = express.Router();
 const {airplane} = require("../../../manager")
 const {validateRequest} = require("../../../middlewares/index")
 
+// /api/v1/airplane/list?count=-1 GET
+router.get('/', airplane.controller.listAirplane);
 
 // /api/v1/airplane/:air_id GET
 router.get('/:air_id',validateRequest(airplane.schema.deleteAirplaneSchema),airplane.controller.detailsAirplane);
-
-// /api/v1/airplane/list?count=-1 GET
-router.get('/list', airplane.controller.listAirplane);
 
 // /api/v1/airplane/create POST
 router.post('/create', validateRequest(airplane.schema.createAirplaneSchema), airplane.controller.createAirplane);
