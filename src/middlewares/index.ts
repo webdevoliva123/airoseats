@@ -1,5 +1,5 @@
-const {validateBody} = require("./validate.middleware")
+const {validateRequest} = require("./validate.middleware")
 
 module.exports =  {
-    validateBody
+    validateRequest
 }

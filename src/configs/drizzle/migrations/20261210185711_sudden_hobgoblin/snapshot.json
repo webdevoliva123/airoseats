@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "fc9efe32-589c-44f0-a85a-3c9f5ff79296",
+  "prevIds": [
+    "d64cd4bb-b4a2-4571-a515-baa687bb6ab2"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "cities"
+      ],
+      "writes": [
+        "s|ck|public.cities.city_code_length_check"
+      ],
+      "reads": [
+        "n|tbl|public.cities",
+        "n|sch|public",
+        "n|col|public.cities.code",
+        "e|col|public.cities.code"
+      ],
+      "sqlHash": "441ef4e1c094da72"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"cities\",\"city_code_length_check\"]",
+      "set": {
+        "value": "char_length(\"code\") >= 2 and char_length(\"code\") <=5"
+      }
+    }
+  ]
+}

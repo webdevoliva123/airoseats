@@ -1,0 +1,81 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "0fa95f5c-bb59-4e17-acb3-ffb08df2c4ce",
+  "prevIds": [
+    "fc9efe32-589c-44f0-a85a-3c9f5ff79296"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "cities"
+      ],
+      "writes": [
+        "s|uq|public.cities.cities_name_key",
+        "n|uq|public.cities.cities_name_key",
+        "e|uq|public.cities.cities_name_key",
+        "n|con|public.cities.cities_name_key",
+        "n|rel|public.cities_name_key"
+      ],
+      "reads": [
+        "n|tbl|public.cities",
+        "n|sch|public",
+        "n|col|public.cities.name"
+      ]
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "cities"
+      ],
+      "writes": [
+        "s|uq|public.cities.cities_code_key",
+        "n|uq|public.cities.cities_code_key",
+        "e|uq|public.cities.cities_code_key",
+        "n|con|public.cities.cities_code_key",
+        "n|rel|public.cities_code_key"
+      ],
+      "reads": [
+        "n|tbl|public.cities",
+        "n|sch|public",
+        "n|col|public.cities.code"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cities",
+        "name": "cities_name_key",
+        "nameExplicit": false,
+        "columns": [
+          "name"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cities",
+        "name": "cities_code_key",
+        "nameExplicit": false,
+        "columns": [
+          "code"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}

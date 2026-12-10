@@ -127,7 +127,7 @@ export const updateAirplane = async (req: updateAirplaneType, res: Response) => 
             })
         }
 
-        const response = await DBConnection.db.update(airplaneTable).set({ capacity }).where(eq(
+        const response = await DBConnection.db.update(airplaneTable).set({ capacity, last_modified: new Date() }).where(eq(
             airplaneTable.id,
             air_id
         )).returning()

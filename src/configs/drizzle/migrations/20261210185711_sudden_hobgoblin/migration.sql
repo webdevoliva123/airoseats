@@ -1,0 +1,1 @@
+ALTER TABLE "cities" DROP CONSTRAINT "city_code_length_check", ADD CONSTRAINT "city_code_length_check" CHECK (char_length("code") >= 2 and char_length("code") <=5);

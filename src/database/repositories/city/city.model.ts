@@ -12,8 +12,8 @@ const cityTabel = pgTable("cities", {
     .default(
         sql`'CTY_ID_' || LPAD(nextval('city_id_seq')::text, 3, '0')`
     ),
-    name : varchar("name", {length : 255}).notNull(),
-    code : varchar("code", {length : 5}).notNull(),
+    name : varchar("name", {length : 255}).notNull().unique(),
+    code : varchar("code", {length : 5}).notNull().unique(),
     created_at : timestamp("created_at",{
         withTimezone : true
     }).defaultNow().notNull(),
@@ -28,7 +28,7 @@ const cityTabel = pgTable("cities", {
     ),
     check(
         "city_code_length_check",
-        sql`char_length(${table.code}) = 2`
+        sql`char_length(${table.code}) >= 2 and char_length(${table.code}) <=5`
     )
 ])
 

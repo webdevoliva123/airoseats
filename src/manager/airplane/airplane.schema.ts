@@ -2,13 +2,14 @@
 import { z } from "zod";
 
 export const createAirplaneSchema = z.object({
-    model_number: z
+    body : z.object({
+        model_number: z
         .string({
             error: "Expected String Value, Example: XYZ-232-JKL."
         })
         .trim()
-        .min(2, "Air_Id must contain at least 2 characters")
-        .max(255, "Air_Id cannot exceed 255 characters"),
+        .min(2, "Model Number must contain at least 2 characters")
+        .max(255, "Model Number cannot exceed 255 characters"),
 
     capacity: z
         .number({
@@ -16,6 +17,7 @@ export const createAirplaneSchema = z.object({
         })
         .int("Capacity must be an integer")
         .positive("Capacity must be greater than zero")
+    })
 });
 
 export type CreateAirplaneSchemaType = z.infer<

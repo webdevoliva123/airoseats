@@ -1,5 +1,6 @@
-const airplaneModule = require("./airplane/airplane.model");
+
 
 module.exports = {
-    airplaneTable: airplaneModule.default
+    airplaneTable: require("./airplane/airplane.model").default,
+    cityTabel : require("./city/city.model").default
 };
